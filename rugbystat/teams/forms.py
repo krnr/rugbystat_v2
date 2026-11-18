@@ -111,6 +111,7 @@ class PersonSeasonForm(forms.ModelForm):
         model = PersonSeason
         fields = ("person", "year", "role", "team", "season", "story")
         widgets = {
+            "person": ModelSelect2Bootstrap(url="autocomplete-personseasons"),
             "season": ModelSelect2Bootstrap(
                 url="autocomplete-seasons", forward=["year"]
             ),
@@ -173,4 +174,6 @@ class ImportRosterForm(forms.Form):
         data = super(ImportRosterForm, self).clean()
         if data.get("input"):
             parse_rosters(self.request, data)
-        # parse_alphabet(self.request, data)
+
+    def save(self):
+        pass
